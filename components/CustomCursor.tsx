@@ -1,63 +1,95 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function CustomCursor() {
-  const [position, setPosition] = useState({ x: -100, y: -100 });
-  const [isPointer, setIsPointer] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const ringRef = useRef<HTMLDivElement | null>(null);
+  const dotRef = useRef<HTMLDivElement | null>(null);
+  const target = useRef({ x: -100, y: -100 });
+  const ringPosition = useRef({ x: -100, y: -100 });
+  const [enabled, setEnabled] = useState(false);
+  const [isInteractive, setIsInteractive] = useState(false);
+  const [label, setLabel] = useState('');
 
   useEffect(() => {
-    // Check if touch device
-    if (window.matchMedia('(pointer: coarse)').matches) {
-      return;
-    }
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    setIsVisible(true);
+    setEnabled(true);
+    document.documentElement.classList.add('has-custom-cursor');
 
-    const handleMouseMove = (e: MouseEvent) => {
-      setPosition({ x: e.clientX, y: e.clientY });
+    let frame = 0;
 
-      const target = e.target as HTMLElement;
-      const isInteractive = 
-        target.tagName.toLowerCase() === 'a' ||
-        target.tagName.toLowerCase() === 'button' ||
-        target.closest('button') !== null ||
-        target.closest('a') !== null ||
-        target.classList.contains('interactive');
+    const handleMouseMove = (event: MouseEvent) => {
+      target.current = { x: event.clientX, y: event.clientY };
 
-      setIsPointer(!!isInteractive);
+      if (dotRef.current) {
+        dotRef.current.style.transform = `translate3d(${event.clientX}px, ${event.clientY}px, 0) translate(-50%, -50%)`;
+      }
+
+      const node = event.target as HTMLElement | null;
+      const labelled = node?.closest<HTMLElement>('[data-cursor-label]');
+      const interactive = node?.closest<HTMLElement>(
+        'a, button, input, textarea, select, [role="button"], [data-cursor-label]'
+      );
+
+      setLabel(labelled?.dataset.cursorLabel ?? '');
+      setIsInteractive(Boolean(interactive));
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
+    const render = () => {
+      ringPosition.current.x += (target.current.x - ringPosition.current.x) * 0.18;
+      ringPosition.current.y += (target.current.y - ringPosition.current.y) * 0.18;
+
+      if (ringRef.current) {
+        ringRef.current.style.transform = `translate3d(${ringPosition.current.x}px, ${ringPosition.current.y}px, 0) translate(-50%, -50%)`;
+      }
+      frame = requestAnimationFrame(render);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    frame = requestAnimationFrame(render);
+
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
+      cancelAnimationFrame(frame);
+      document.documentElement.classList.remove('has-custom-cursor');
     };
   }, []);
 
-  if (!isVisible) return null;
+  if (!enabled) return null;
 
   return (
     <>
       <div
-        className="fixed pointer-events-none z-50 rounded-full transition-transform duration-100 ease-out hidden md:block"
+        ref={ringRef}
+        aria-hidden="true"
+        className="fixed left-0 top-0 z-[60] pointer-events-none hidden md:flex items-center justify-center rounded-full border transition-[width,height,background-color,border-color] duration-200 ease-out"
         style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          width: isPointer ? '48px' : '24px',
-          height: isPointer ? '48px' : '24px',
-          transform: 'translate(-50%, -50%)',
-          backgroundColor: isPointer ? 'rgba(59, 130, 246, 0.15)' : 'transparent',
-          border: isPointer ? '1px solid rgba(59, 130, 246, 0.5)' : '1px solid rgba(255, 255, 255, 0.3)',
+          width: label ? 88 : isInteractive ? 52 : 30,
+          height: label ? 88 : isInteractive ? 52 : 30,
+          backgroundColor: label
+            ? 'rgba(59, 130, 246, 0.18)'
+            : isInteractive
+              ? 'rgba(59, 130, 246, 0.10)'
+              : 'transparent',
+          borderColor: label
+            ? 'rgba(96, 165, 250, 0.75)'
+            : isInteractive
+              ? 'rgba(96, 165, 250, 0.55)'
+              : 'rgba(255, 255, 255, 0.28)',
         }}
-      />
+      >
+        {label && (
+          <span className="text-[10px] font-mono uppercase tracking-[0.18em] text-white px-2 text-center">
+            {label}
+          </span>
+        )}
+      </div>
       <div
-        className="fixed pointer-events-none z-50 w-1.5 h-1.5 rounded-full bg-white transition-opacity duration-150 hidden md:block"
-        style={{
-          left: `${position.x}px`,
-          top: `${position.y}px`,
-          transform: 'translate(-50%, -50%)',
-        }}
+        ref={dotRef}
+        aria-hidden="true"
+        className="fixed left-0 top-0 z-[60] h-1.5 w-1.5 rounded-full bg-white pointer-events-none hidden md:block"
       />
     </>
   );

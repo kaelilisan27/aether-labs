@@ -45,6 +45,14 @@ export default function Hero() {
     };
     canvas.addEventListener('mousemove', handleMouseMove);
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      particles.forEach((particle) => {
+        particle.vx = 0;
+        particle.vy = 0;
+      });
+    }
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
 
@@ -54,11 +62,13 @@ export default function Hero() {
       ctx.lineWidth = 1;
 
       particles.forEach((p, i) => {
-        p.x += p.vx;
-        p.y += p.vy;
+        if (!prefersReducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
 
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
@@ -104,7 +114,9 @@ export default function Hero() {
       ctx.arc(centerX, centerY, 250, 0, Math.PI * 2);
       ctx.fill();
 
-      animationFrameId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationFrameId = requestAnimationFrame(render);
+      }
     };
 
     render();
@@ -128,21 +140,21 @@ export default function Hero() {
       <div className="relative max-w-7xl mx-auto px-6 md:px-12 w-full z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         {/* Left text column */}
         <div className="lg:col-span-7 flex flex-col items-start gap-6 text-left">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-muted">
+          <div className="hero-rise inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface border border-border text-xs font-mono text-muted" style={{ animationDelay: '80ms' }}>
             <span className="w-2 h-2 rounded-full bg-accent-blue animate-ping" />
             <span>EST. 2026 — INDEPENDENT STUDIO</span>
           </div>
 
-          <h1 className="font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08]">
+          <h1 className="hero-rise font-display font-bold text-4xl sm:text-6xl lg:text-7xl tracking-tight text-white leading-[1.08]" style={{ animationDelay: '180ms' }}>
             WE BUILD <br />
             <span className="text-gradient-accent">WHAT COMES NEXT.</span>
           </h1>
 
-          <p className="text-muted text-lg sm:text-xl font-light max-w-xl leading-relaxed">
+          <p className="hero-rise text-muted text-lg sm:text-xl font-light max-w-xl leading-relaxed" style={{ animationDelay: '300ms' }}>
             An independent creative technology studio exploring the intersection of intelligence, design, and digital experience.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 pt-2">
+          <div className="hero-rise flex flex-wrap items-center gap-4 pt-2" style={{ animationDelay: '420ms' }}>
             <a
               href="#work"
               className="px-8 py-4 rounded-full bg-white text-background font-medium hover:bg-white/90 transition-all flex items-center gap-3 shadow-xl shadow-white/5"
@@ -159,7 +171,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="grid grid-cols-3 gap-8 pt-8 border-t border-border/60 w-full max-w-lg mt-4">
+          <div className="hero-rise grid grid-cols-3 gap-8 pt-8 border-t border-border/60 w-full max-w-lg mt-4" style={{ animationDelay: '540ms' }}>
             <div>
               <div className="font-display font-bold text-2xl text-white">100%</div>
               <div className="text-xs text-muted font-mono mt-1">Independent</div>
@@ -177,7 +189,7 @@ export default function Hero() {
 
         {/* Right visual architectural card */}
         <div className="lg:col-span-5 hidden lg:block">
-          <div className="glass-panel p-8 rounded-3xl relative overflow-hidden group">
+          <div className="hero-rise glass-panel p-8 rounded-3xl relative overflow-hidden group" style={{ animationDelay: '360ms' }}>
             <div className="absolute top-0 right-0 w-32 h-32 bg-accent-blue/10 rounded-full blur-2xl group-hover:bg-accent-violet/20 transition-all" />
             
             <div className="flex items-center justify-between pb-6 border-b border-border">

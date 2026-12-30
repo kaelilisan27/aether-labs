@@ -38,13 +38,23 @@ export default function Experiments() {
       });
     }
 
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      pts.forEach((point) => {
+        point.vx = 0;
+        point.vy = 0;
+      });
+    }
+
     const render = () => {
       ctx.clearRect(0, 0, width, height);
       pts.forEach((p, idx) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.x < 0 || p.x > width) p.vx *= -1;
-        if (p.y < 0 || p.y > height) p.vy *= -1;
+        if (!prefersReducedMotion) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+        }
 
         ctx.fillStyle = p.color;
         ctx.beginPath();
@@ -64,7 +74,9 @@ export default function Experiments() {
           }
         }
       });
-      animationId = requestAnimationFrame(render);
+      if (!prefersReducedMotion) {
+        animationId = requestAnimationFrame(render);
+      }
     };
 
     render();

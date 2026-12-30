@@ -9,6 +9,7 @@ import Experiments from '@/components/Experiments';
 import Dashboard from '@/components/Dashboard';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Reveal from '@/components/Reveal';
 
 export default function Home() {
   return (
@@ -16,13 +17,15 @@ export default function Home() {
       <CustomCursor />
       <Navbar />
       <Hero />
-      <Intro />
-      <Capabilities />
-      <SelectedWork />
+
+      <Reveal variant="fade"><Intro /></Reveal>
+      <Reveal variant="up"><Capabilities /></Reveal>
+      <Reveal variant="mask"><SelectedWork /></Reveal>
       <ScrollStory />
-      <Experiments />
-      <Dashboard />
-      <Contact />
+      <Reveal variant="scale"><Experiments /></Reveal>
+      <Reveal variant="up"><Dashboard /></Reveal>
+      <Reveal variant="fade"><Contact /></Reveal>
+
       <Footer />
     </main>
   );

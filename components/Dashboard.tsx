@@ -6,6 +6,29 @@ import { Activity, ShieldCheck, Cpu, Terminal, Users, Server, ArrowUpRight, Chec
 export default function Dashboard() {
   const [activeTab, setActiveTab] = useState<'overview' | 'pipelines' | 'nodes' | 'security'>('overview');
   const [metricValue, setMetricValue] = useState(4820);
+  const [chartRange, setChartRange] = useState<'24H' | '7D' | '30D'>('24H');
+  const [activeBar, setActiveBar] = useState(9);
+
+  const chartData: Record<'24H' | '7D' | '30D', { labels: string[]; values: number[]; unit: string }> = {
+    '24H': {
+      labels: ['00', '02', '04', '06', '08', '10', '12', '14', '16', '18', '20', '22'],
+      values: [32, 48, 40, 62, 55, 78, 68, 84, 72, 91, 80, 96],
+      unit: 'req/s',
+    },
+    '7D': {
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      values: [42, 68, 55, 80, 64, 92, 76],
+      unit: 'k requests',
+    },
+    '30D': {
+      labels: ['W1', 'W2', 'W3', 'W4'],
+      values: [58, 72, 64, 88],
+      unit: 'million tokens',
+    },
+  };
+
+  const currentChart = chartData[chartRange];
+  const safeActiveBar = Math.min(activeBar, currentChart.values.length - 1);
 
   return (
     <section id="dashboard" className="py-28 max-w-7xl mx-auto px-6 md:px-12">
@@ -107,6 +130,80 @@ export default function Dashboard() {
                   </div>
                   <div className="font-display font-bold text-3xl text-emerald-400 mb-1">SECURE</div>
                   <div className="text-xs text-muted font-mono">Zero Trust Verified</div>
+                </div>
+              </div>
+
+              {/* Interactive throughput chart */}
+              <div className="glass-panel p-6 rounded-2xl border border-border">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-border">
+                  <div>
+                    <div className="font-display font-bold text-lg text-white">Compute Throughput</div>
+                    <div className="text-xs font-mono text-muted mt-1">Interactive load telemetry · select a bar to inspect</div>
+                  </div>
+                  <div className="flex items-center gap-1 bg-background p-1 rounded-xl border border-border">
+                    {(['24H', '7D', '30D'] as const).map((range) => (
+                      <button
+                        key={range}
+                        type="button"
+                        onClick={() => {
+                          setChartRange(range);
+                          setActiveBar(chartData[range].values.length - 1);
+                        }}
+                        aria-pressed={chartRange === range}
+                        className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all ${
+                          chartRange === range ? 'bg-accent-blue text-white' : 'text-muted hover:text-white'
+                        }`}
+                      >
+                        {range}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="pt-8">
+                  <div className="h-52 flex items-end gap-1.5 sm:gap-3" role="group" aria-label={`${chartRange} compute throughput chart`}>
+                    {currentChart.values.map((value, index) => {
+                      const active = safeActiveBar === index;
+                      return (
+                        <button
+                          key={`${chartRange}-${currentChart.labels[index]}`}
+                          type="button"
+                          onClick={() => setActiveBar(index)}
+                          onFocus={() => setActiveBar(index)}
+                          aria-label={`${currentChart.labels[index]}: ${value} percent load`}
+                          aria-pressed={active}
+                          className="group relative flex-1 h-full min-w-0 flex items-end rounded-lg focus-visible:outline-accent-blue"
+                        >
+                          <span
+                            className={`block w-full rounded-t-md transition-[height,background-color,box-shadow] duration-500 ease-out ${
+                              active
+                                ? 'bg-gradient-to-t from-accent-blue to-accent-cyan shadow-[0_0_24px_rgba(59,130,246,0.35)]'
+                                : 'bg-accent-blue/25 group-hover:bg-accent-blue/50 group-focus-visible:bg-accent-blue/50'
+                            }`}
+                            style={{ height: `${value}%` }}
+                          />
+                          <span className={`pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 rounded-md border border-border bg-background px-2 py-1 text-[10px] font-mono text-white whitespace-nowrap transition-opacity ${active ? 'opacity-100' : 'opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100'}`}>
+                            {value}%
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-3 flex gap-1.5 sm:gap-3">
+                    {currentChart.labels.map((label, index) => (
+                      <div key={label} className="flex-1 text-center text-[9px] sm:text-[10px] font-mono text-muted truncate">
+                        {label}
+                      </div>
+                    ))}
+                  </div>
+                  <div className="mt-6 p-4 rounded-xl bg-surface border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-muted">
+                      SELECTED WINDOW: <span className="text-white">{currentChart.labels[safeActiveBar]}</span>
+                    </span>
+                    <span className="text-sm font-display font-bold text-white">
+                      {currentChart.values[safeActiveBar]}% load · {Math.round(currentChart.values[safeActiveBar] * 12.4).toLocaleString()} {currentChart.unit}
+                    </span>
+                  </div>
                 </div>
               </div>
 
