@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Ten reusable creative UI component patterns.">
+<title>Creative UI Component Library</title><link rel="stylesheet" href="src/styles.css"><script src="src/app.js" defer></script>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div><div class="cursor-dot" aria-hidden="true"></div>
+<header class="topbar">
+  <a class="brand" href="#home">STUDIO / SYSTEMS</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="main-nav" data-menu>Menu <span>☰</span></button>
+  <nav id="main-nav" class="nav" data-nav><a href="#components">Components</a><a href="#dashboard">Dashboard</a><a href="#contact">Contact</a><button class="nav-cta" data-open-modal>Open panel ↗</button></nav>
+</header>
+<main id="home">
+<section class="hero">
+  <div class="hero-copy"><p class="eyebrow">CREATIVE UI SYSTEM · COMPONENT STUDIES</p><h1>Interfaces with<br><em>intention.</em></h1><p class="lead">A compact collection of interface patterns built to be adapted, not copied blindly. Strong structure first. Character in the details.</p><div class="hero-actions"><a class="button primary" href="#components">Explore components ↘</a><button class="button ghost" data-open-modal>View quick panel</button></div></div>
+  <div class="hero-art" data-hero-art aria-label="Abstract layered visual composition"><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-slab slab-back">FORM</div><div class="hero-slab slab-front">/ 01</div><span class="hero-index">FIG. 001 — INTERFACE STUDY</span></div>
+</section>
+
+<section class="section-head" id="components"><p class="eyebrow">THE COMPONENTS</p><h2>Ten useful patterns.<br><em>Room to make them yours.</em></h2></section>
+<section class="component-grid">
+  <article class="component-card wide">
+    <div class="card-head"><div><p class="eyebrow">01 · NAVIGATION</p><h3>Responsive navigation</h3><p>Desktop links become an accessible mobile menu.</p></div><span class="number">01</span></div>
+    <div class="nav-demo"><div class="mini-brand">NORTH / STUDIO</div><div class="mini-links"><a href="#components">Work</a><a href="#dashboard">About</a><button data-open-modal>Contact ↗</button></div></div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">02 · HERO</p><h3>Cinematic hero</h3><p>Layered composition with a focused message.</p></div><span class="number">02</span></div>
+    <div class="mini-hero"><span>DESIGN<br><i>FORWARD.</i></span><b>↗</b></div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">03 · CONTENT</p><h3>Interactive card grid</h3><p>Cards respond to selection and keyboard focus.</p></div><span class="number">03</span></div>
+    <div class="select-grid" data-select-grid><button class="select-card selected" aria-pressed="true"><small>01</small><b>Discover</b><span>↗</span></button><button class="select-card" aria-pressed="false"><small>02</small><b>Design</b><span>↗</span></button><button class="select-card" aria-pressed="false"><small>03</small><b>Deliver</b><span>↗</span></button></div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">04 · POINTER</p><h3>Custom cursor</h3><p>Subtle pointer feedback on fine-pointer devices.</p></div><span class="number">04</span></div>
+    <div class="cursor-demo" data-cursor-demo>Move your pointer here <span>↗</span></div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">05 · STORY</p><h3>Scroll storytelling</h3><p>Progressive reveals that preserve reading order.</p></div><span class="number">05</span></div>
+    <div class="story-demo"><div class="story-line"><span></span></div><div><small>CHAPTER 01</small><b>Start with the question.</b></div><div><small>CHAPTER 02</small><b>Make the answer visible.</b></div><div><small>CHAPTER 03</small><b>Let the details support it.</b></div></div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">06 · TRANSITION</p><h3>Page transition</h3><p>A short overlay creates a deliberate route change.</p></div><span class="number">06</span></div>
+    <button class="transition-trigger" data-transition>Preview transition <span>↗</span></button>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">07 · BACKGROUND</p><h3>Ambient background</h3><p>Low-contrast movement adds atmosphere without competing.</p></div><span class="number">07</span></div>
+    <div class="ambient-demo"><span>SOFT<br>ENERGY</span><i></i><b></b></div>
+  </article>
+  <article class="component-card wide" id="dashboard">
+    <div class="card-head"><div><p class="eyebrow">08 · APPLICATION UI</p><h3>Dashboard shell</h3><p>Navigation, overview metrics, and a compact activity panel.</p></div><span class="number">08</span></div>
+    <div class="dashboard">
+      <aside><b>OVERVIEW</b><span class="dash-active">Dashboard</span><span>Projects</span><span>Activity</span><span>Settings</span></aside>
+      <div class="dash-main"><div class="dash-title"><div><small>MONDAY, 30 DECEMBER</small><b>Good afternoon.</b></div><span class="status">All systems normal</span></div><div class="metrics"><div><small>PROJECTS</small><b>08</b><span>+2 this month</span></div><div><small>COMPLETION</small><b>76%</b><span>Across active work</span></div><div><small>ACTIVITY</small><b>24</b><span>Updates this week</span></div></div><div class="activity"><b>Recent activity</b><span>Brand system <i>Updated</i></span><span>Website prototype <i>In review</i></span><span>Design library <i>Ready</i></span></div></div>
+    </div>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">09 · INPUT</p><h3>Form and validation</h3><p>Clear labels, validation, and useful feedback.</p></div><span class="number">09</span></div>
+    <form class="sample-form" data-form novalidate><label for="sample-email">Email address</label><input id="sample-email" type="email" placeholder="you@example.com" required><label for="sample-topic">What are you working on?</label><select id="sample-topic" required><option value="">Choose a project type</option><option>Portfolio</option><option>Business website</option><option>Dashboard</option></select><button class="button primary" type="submit">Check details ↗</button><p class="form-feedback" data-form-feedback aria-live="polite">This demo validates locally. It does not send data.</p></form>
+  </article>
+  <article class="component-card">
+    <div class="card-head"><div><p class="eyebrow">10 · OVERLAY</p><h3>Modal and command panel</h3><p>Focused content with escape and backdrop close.</p></div><span class="number">10</span></div>
+    <button class="modal-launch" data-open-modal>Open command panel <span>⌘ K</span></button>
+  </article>
+</section>
+<section class="contact-band" id="contact"><p class="eyebrow">THE NEXT STEP</p><h2>Good systems make<br><em>good work possible.</em></h2><button class="button primary" data-open-modal>Open the panel ↗</button></section>
+</main>
+<footer>CREATIVE UI COMPONENT LIBRARY <span>·</span> BUILT TO BE ADAPTED</footer>
+<div class="transition-screen" data-transition-screen aria-hidden="true"><span>ONE MOMENT</span></div>
+<div class="modal-backdrop" data-modal hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" data-close-modal aria-label="Close panel">×</button><p class="eyebrow">QUICK PANEL</p><h2 id="modal-title">Where should we<br><em>begin?</em></h2><p class="muted">This sample panel demonstrates a focused overlay pattern. Replace these links with real destinations.</p><a href="#components" data-modal-link>Browse components ↗</a><a href="#dashboard" data-modal-link>View dashboard ↗</a><button class="button primary" data-close-modal>Close panel</button></section></div>
+</body></html>

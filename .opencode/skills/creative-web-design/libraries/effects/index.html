@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A lightweight showcase of twenty creative web interaction patterns.">
+  <title>Creative Web Effects Kit</title>
+  <link rel="stylesheet" href="src/styles.css">
+  <script src="src/effects.js" defer></script>
+</head>
+<body>
+  <header class="site-head">
+    <a class="wordmark" href="#top">FORM / FUNCTION</a>
+    <button class="theme-toggle" data-theme-toggle aria-label="Toggle colour theme">◐ <span>Theme</span></button>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">INTERACTION STUDIES · 001—020</p>
+      <h1>Make the interface<br><em>feel alive.</em></h1>
+      <p class="intro-copy">Twenty small, reusable interaction patterns. Each one has a job. Try them, inspect the structure, then adapt the treatment to your own visual language.</p>
+    </section>
+
+    <section class="effect-grid" aria-label="Effect demonstrations">
+      <article class="demo-card">
+        <p class="eyebrow">01 · STRUCTURE</p><h2>Exploded View</h2>
+        <p class="muted">Separate an object into labelled layers.</p>
+        <div class="exploded-stage" data-exploded>
+          <div class="exploded-part part-a">FORM</div><div class="exploded-part part-b">+ DETAIL</div><div class="exploded-part part-c">+ PURPOSE</div>
+        </div>
+        <button class="action" data-explode aria-pressed="false">Explode layers</button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">02 · COMPARISON</p><h2>Before / After Hero</h2>
+        <p class="muted">Move the divider to compare two states.</p>
+        <div class="compare" data-compare>
+          <div class="compare-after"><span>AFTER</span></div>
+          <div class="compare-before" data-before><span>BEFORE</span></div>
+          <input aria-label="Reveal after image" type="range" min="0" max="100" value="50" data-compare-range>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">03 · ATMOSPHERE</p><h2>Liquid Distortion</h2>
+        <p class="muted">A restrained surface ripple on interaction.</p>
+        <button class="liquid-tile" data-liquid>Move across this surface</button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">04 · CALL TO ACTION</p><h2>Venom Button</h2>
+        <p class="muted">An organic accent grows from the button.</p>
+        <button class="venom-button">Explore the work <span aria-hidden="true">↗</span></button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">05 · COLLECTION</p><h2>Spiral Gallery</h2>
+        <p class="muted">Rotate through a small orbit of selected work.</p>
+        <div class="spiral" data-spiral><span class="orbit o1">01</span><span class="orbit o2">02</span><span class="orbit o3">03</span><span class="orbit o4">04</span><strong data-spiral-current>01</strong></div>
+        <button class="action" data-spiral-next>Rotate selection</button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">06 · IMAGE REVEAL</p><h2>Particle Portrait</h2>
+        <p class="muted">A lightweight particle-like reveal made with CSS.</p>
+        <button class="particle-portrait" data-particles aria-label="Reveal particle portrait">
+          <span class="portrait-core">P</span><span class="particle p1"></span><span class="particle p2"></span><span class="particle p3"></span><span class="particle p4"></span><span class="particle p5"></span><span class="particle p6"></span><span class="particle p7"></span><span class="particle p8"></span>
+        </button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">07 · CONTENT</p><h2>Image Accordion</h2>
+        <p class="muted">Select a panel to give it more room.</p>
+        <div class="accordion" data-accordion>
+          <button class="accordion-panel active" aria-pressed="true"><span>01</span><b>Design</b></button>
+          <button class="accordion-panel" aria-pressed="false"><span>02</span><b>Build</b></button>
+          <button class="accordion-panel" aria-pressed="false"><span>03</span><b>Refine</b></button>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">08 · DIGITAL TEXTURE</p><h2>ASCII Animation</h2>
+        <p class="muted">A small character field shifts through frames.</p>
+        <pre class="ascii" data-ascii aria-label="Animated ASCII pattern"></pre>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">09 · DEPTH</p><h2>3D Parallax</h2>
+        <p class="muted">Move your pointer over the composition.</p>
+        <div class="parallax" data-parallax tabindex="0" aria-label="Interactive layered parallax artwork">
+          <span class="para-back">DEPTH</span><span class="para-mid">/</span><strong class="para-front">03</strong>
+        </div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">10 · PIXEL MOTION</p><h2>Dither Explosion</h2>
+        <p class="muted">A dotted field disperses and reforms.</p>
+        <button class="dither" data-dither><span>PIXEL / FIELD</span></button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">11 · THEME</p><h2>Dark Mode Wipe</h2>
+        <p class="muted">Use the theme control in the header.</p>
+        <div class="theme-note">The theme changes the actual page tokens, not only this sample.</div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">12 · DATA</p><h2>Number Odometer</h2>
+        <p class="muted">A value rolls to its next state.</p>
+        <div class="odometer" data-odometer aria-live="polite">0084</div>
+        <button class="action" data-count>Update value</button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">13 · TYPOGRAPHY</p><h2>Text Decode</h2>
+        <p class="muted">Resolve scrambled characters into a phrase.</p>
+        <button class="decode" data-decode>INITIALISING SYSTEM</button>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">14 · DIRECT MANIPULATION</p><h2>Drag Lift</h2>
+        <p class="muted">Drag the tile, or focus it and use arrow keys.</p>
+        <div class="drag-zone"><button class="drag-tile" data-drag tabindex="0">DRAG ME</button></div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">15 · PEOPLE</p><h2>Avatar Fan-Out</h2>
+        <p class="muted">Focus or activate the group to reveal contributors.</p>
+        <button class="avatar-stack" data-avatars aria-expanded="false" aria-label="Show project contributors">
+          <span>A</span><span>M</span><span>K</span><span>+2</span>
+        </button>
+        <p class="avatar-names" data-avatar-names hidden>Amara · Malik · Kofi · Sena · Jo</p>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">16 · FEEDBACK</p><h2>Toast Stack</h2>
+        <p class="muted">Show a short, dismissible status message.</p>
+        <button class="action" data-toast>Show notification</button>
+        <div class="toast-area" data-toast-area aria-live="polite"></div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">17 · MOBILE PATTERN</p><h2>Swipe Actions</h2>
+        <p class="muted">Swipe the row left or use its action button.</p>
+        <div class="swipe-row" data-swipe><span>Quarterly notes</span><button data-swipe-action>Archive</button></div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">18 · SUCCESS</p><h2>Checkmark Draw</h2>
+        <p class="muted">Confirm completion with motion and text.</p>
+        <button class="action" data-check>Complete task</button>
+        <div class="check-result" data-check-result aria-live="polite"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 21 L16 29 L33 10"/></svg><span>Task completed</span></div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">19 · FEATURED CONTENT</p><h2>Carousel Depth</h2>
+        <p class="muted">Move between cards with clear controls.</p>
+        <div class="depth-carousel" data-carousel><div class="depth-card">01 <small>Concept</small></div><div class="depth-card">02 <small>Prototype</small></div><div class="depth-card">03 <small>Finish</small></div></div>
+        <div class="button-row"><button class="action" data-carousel-prev aria-label="Previous card">←</button><button class="action" data-carousel-next aria-label="Next card">Next →</button></div>
+      </article>
+
+      <article class="demo-card">
+        <p class="eyebrow">20 · REMOVAL</p><h2>Delete Collapse</h2>
+        <p class="muted">Remove a sample item with an undo option.</p>
+        <div class="delete-row" data-delete-row><span>Draft exploration</span><button class="text-action" data-delete>Remove</button></div>
+        <button class="action" data-undo hidden>Undo removal</button>
+      </article>
+    </section>
+  </main>
+  <footer>CREATIVE WEB EFFECTS KIT <span>·</span> USE WITH INTENTION</footer>
+</body>
+</html>

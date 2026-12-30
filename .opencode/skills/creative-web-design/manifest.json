@@ -1,0 +1,34 @@
+{
+  "name": "creative-web-design-complete",
+  "version": "1.0.0",
+  "description": "Complete AI skill, design references, templates, and runnable UI/effects reference libraries.",
+  "entrypoint": "SKILL.md",
+  "contents": {
+    "skill": "SKILL.md",
+    "references": [
+      "accessibility.md",
+      "art-direction.md",
+      "component-catalog.md",
+      "delivery-standard.md",
+      "design-system.md",
+      "effects-catalog.md",
+      "frontend-engineering.md",
+      "quality-checklist.md",
+      "ux-architecture.md"
+    ],
+    "templates": [
+      "design-spec.md",
+      "project-brief.md",
+      "qa-report.md"
+    ],
+    "examples": [
+      "agent-task-prompt.md",
+      "decision-log.md"
+    ],
+    "libraries": [
+      "libraries/effects",
+      "libraries/components"
+    ]
+  },
+  "requirements": "No runtime dependencies for the included HTML/CSS/JavaScript demos."
+}
